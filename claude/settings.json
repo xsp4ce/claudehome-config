@@ -10,5 +10,8 @@
       "Bash(~/claudehome/sync.sh push)",
       "Bash(~/claudehome/sync.sh status)"
     ]
-  }
+  },
+  "alwaysThinkingEnabled": true,
+  "agentPushNotifEnabled": true,
+  "inputNeededNotifEnabled": true
 }

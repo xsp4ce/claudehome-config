@@ -7,3 +7,5 @@
 - [Estado actual creditos_horizonte](creditos_horizonte_caja_balance_general.md) — LEER PRIMERO al retomar: 2026-11-17 proxy sin commit, fix caja (redondeo 0.10, version opcional) sin commit/probar, pendientes de negocio
 - [Proyecto Quipu](quipu_proyecto.md) — app finanzas PWA; al retomar leer "Retomar aquí" en quipu/PROYECTO.md (fase 2 lista, falta push)
 - [Sincronización PC ↔ MacBook](sincronizacion_pc_laptop.md) — repos privados + ~/claudehome/sync.sh; trabajar en dev, main = producción
+- [Finanzas (Mac)](finanzas-project.md) — FinanzasApp en ~/Documents/FinanzasApp (fuera de claudehome, solo Mac): Spring + React PWA
+- [Saldo a favor / stand by creditos_horizonte](creditos_horizonte_saldo_a_favor.md) — diseño 2026-11-29 de pago incompleto, STAND BY y renovación; detalle en ~/Documents/notes/urgentev2.txt

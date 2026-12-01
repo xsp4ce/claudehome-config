@@ -22,6 +22,8 @@ No rotar después de que haya clientes:
 
 El 2026-11-13 (sesión a6185016) el usuario volvió a pegar en el chat todas las variables del backend local (BD metro, CRYPTO_*, Nubefact, R2): son las mismas de esta lista, no hay nada nuevo que rotar. Ese transcript también tiene los valores en texto plano.
 
+El 2026-11-29 (Mac, sesión 687a421e) el usuario volvió a pegar todas las variables del backend local (BD metro, CRYPTO_*, Nubefact, R2) al preguntar por un error de arranque. El transcript `~/.claude/projects/-Users-sp4ce-Documents-claudehome/687a421e-571a-4f64-8ba1-e7ff19310411.jsonl` también las tiene en texto plano.
+
 Extra: el transcript `~/.claude/projects/-home-space-claudehome/cb0e6812-e5ac-4b64-88ef-65edbadd808b.jsonl` contiene todas esas credenciales en texto plano; ofrecer borrarlo cuando ya no haga falta retomar el chat.
 
 **Why:** quedaron expuestas en el historial local y en la conversación con Anthropic.

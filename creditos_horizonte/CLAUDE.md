@@ -59,7 +59,7 @@ Módulos (`features/`): `agent`, `balance`, `cash-box`, `customer`, `dashboard`,
 
 ## Documentación y migraciones
 - Documentación en `creditos_horizonte/docs` (repo `creditos-horizonte-docs`, `credentials.txt` fuera de git): `PROJECT.md`, `DATABASE.md`, `DDL.txt` (esquema de BD) y `CREAR_USUARIO.md` (manual de usuario para el cliente, lenguaje formal y no técnico).
-- Migraciones SQL en `docs/ddl/`, formato `V0XX__descripcion.sql` (última: V037), se ejecutan manualmente en PostgreSQL (sin Flyway/Liquibase), antes de desplegar el backend que las usa. Al cambiar la BD, actualizar también `DDL.txt` y `DATABASE.md`.
+- Migraciones SQL en `docs/ddl/`, formato `V0XX__descripcion.sql` (última: V040), se ejecutan manualmente en PostgreSQL (sin Flyway/Liquibase), antes de desplegar el backend que las usa. Al cambiar la BD, actualizar también `DDL.txt` y `DATABASE.md`.
 - La carpeta `docs` solo existe en este PC; en la laptop se trabaja con notas que luego se procesan aquí.
 - Al cambiar reglas del formulario de clientes, actualizar `CREAR_USUARIO.md`.
 

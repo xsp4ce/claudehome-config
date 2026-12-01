@@ -21,3 +21,6 @@ Preguntar al usuario más adelante (lo pidió explícitamente):
 **Why:** el usuario pidió explícitamente que se lo recordara para decidir después.
 **How to apply:** al retomar creditos_horizonte, o antes de un push/deploy de backend, preguntar por estos dos puntos. Ver [[creditos_horizonte_pendientes_clientes]] y [[creditos_horizonte_rotar_credenciales]].
 - V034, V035, V036 (loan_refunds.refunded_by) y V037 (notifications) aplicadas en metro (V036 y V037 el 2026-11-16). Prod (trolley) pendiente, ver docs/PASE_PRODUCCION.md.
+- V038 (loan_payments.payment_method CASH/BANK, rama feature/standby) aplicada en metro el 2026-11-29. Prod (trolley) pendiente; agregarla a docs/PASE_PRODUCCION.md cuando la rama pase a dev.
+- V039 (loans.credit_balance, loans.on_hold_since, loan_payments.credit_amount; stand by, rama feature/standby) aplicada en metro el 2026-11-29. Prod pendiente.
+- V040 (loans.renewed_from_loan_id, loans.cash_disbursed; renovación, rama feature/standby) aplicada en metro el 2026-11-29. Prod pendiente.
