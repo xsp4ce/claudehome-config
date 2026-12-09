@@ -2,10 +2,10 @@
 - [Español neutro](feedback_espanol_neutro.md) — usar tú/tienes/aquí, no voseo argentino, en toda claudehome
 - [Estado creditos_horizonte](creditos_horizonte_pendientes_clientes.md) — al 2026-10-26: producción en Railway, BD prod nueva, simulador PDF/ticket, desglose escalado; pendientes
 - [Rotar credenciales creditos_horizonte](creditos_horizonte_rotar_credenciales.md) — BD (trolley y metro), Nubefact, R2 expuestas en chat; rotar al terminar la config; CRYPTO_* solo con BD vacía
-- [Migraciones BD metro creditos_horizonte](creditos_horizonte_bd_migraciones_metro.md) — V011-V016 y V033 aplicadas en metro 2026-11-13; preguntar por prod (trolley) y DDL.txt/DATABASE.md
+- [Migraciones BD metro creditos_horizonte](creditos_horizonte_bd_migraciones_metro.md) — V011-V016, V033-V041 aplicadas en metro (última V041 el 2026-12-09); prod (trolley) pendiente
 - [Agentes/caja creditos_horizonte 2026-11-13](creditos_horizonte_agentes_caja_20261113.md) — cargo neto, ITF manual + saldo bancario obligatorio, balance DTOs, saldo esperado de caja; preguntas pendientes
-- [Estado actual creditos_horizonte](creditos_horizonte_caja_balance_general.md) — LEER PRIMERO al retomar: 2026-11-17 proxy sin commit, fix caja (redondeo 0.10, version opcional) sin commit/probar, pendientes de negocio
+- [Estado actual creditos_horizonte](creditos_horizonte_caja_balance_general.md) — estado al 2026-11-17 (ver también saldo a favor, más reciente): proxy sin commit, fix caja (redondeo 0.10, version opcional) sin commit/probar, pendientes de negocio
 - [Proyecto Quipu](quipu_proyecto.md) — app finanzas PWA; al retomar leer "Retomar aquí" en quipu/PROYECTO.md (fase 2 lista, falta push)
 - [Sincronización PC ↔ MacBook](sincronizacion_pc_laptop.md) — repos privados + ~/claudehome/sync.sh; trabajar en dev, main = producción
 - [Finanzas (Mac)](finanzas-project.md) — FinanzasApp en ~/Documents/FinanzasApp (fuera de claudehome, solo Mac): Spring + React PWA
-- [Saldo a favor / stand by creditos_horizonte](creditos_horizonte_saldo_a_favor.md) — diseño 2026-11-29 de pago incompleto, STAND BY y renovación; detalle en ~/Documents/notes/urgentev2.txt
+- [Saldo a favor / stand by / reportes creditos_horizonte](creditos_horizonte_saldo_a_favor.md) — LEER PRIMERO: implementado en dev al 2026-12-09, datos de prueba en metro; pendiente pase a prod V038-V041

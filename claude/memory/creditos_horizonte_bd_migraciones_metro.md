@@ -24,3 +24,4 @@ Preguntar al usuario más adelante (lo pidió explícitamente):
 - V038 (loan_payments.payment_method CASH/BANK, rama feature/standby) aplicada en metro el 2026-11-29. Prod (trolley) pendiente; agregarla a docs/PASE_PRODUCCION.md cuando la rama pase a dev.
 - V039 (loans.credit_balance, loans.on_hold_since, loan_payments.credit_amount; stand by, rama feature/standby) aplicada en metro el 2026-11-29. Prod pendiente.
 - V040 (loans.renewed_from_loan_id, loans.cash_disbursed; renovación, rama feature/standby) aplicada en metro el 2026-11-29. Prod pendiente.
+- V041 (loans.reversed_at, loans.reversed_by; reporte de extornos) aplicada en metro el 2026-12-09. Prod pendiente.

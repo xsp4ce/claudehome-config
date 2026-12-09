@@ -1,6 +1,6 @@
 ---
 name: creditos_horizonte_saldo_a_favor
-description: "Diseño en curso (2026-11-29) de saldo a favor, estado STAND BY y renovación de préstamos en creditos_horizonte; detalle en ~/Documents/notes/urgentev2.txt (solo Mac)"
+description: "Saldo a favor, STAND BY, renovación y reportes en creditos_horizonte: implementado, en dev (2026-12-09); falta pase a prod con V038-V041; diseño en ~/Documents/notes/urgentev2.txt (solo Mac)"
 metadata:
   type: project
 ---
@@ -21,5 +21,20 @@ Decisiones:
 - Diseño técnico propuesto (V038, endpoints settle/apply-credit/renew, cash_disbursed para el Balance, orden de implementación) en la sección 8 de urgentev2.txt, y decisiones finales en 8.8: todo pago que no cubra la cuota pone el préstamo en stand by (mora → interés → saldo a favor; lo impago queda como deuda congelada); aplicar a capital recalcula cuotas (mismo número); nota de crédito Nubefact en renovación (confirmar con contador, al final); el agente puede renovar/liquidar/aplicar con notificación al admin. Sin preguntas abiertas.
 - Implementación en rama feature/standby (backend y frontend, sin commits): paso 1 medio de pago (V038) y paso 2 stand by (V039) probados por el usuario el 2026-11-29. Paso 3 (liquidar: GET /loans/{id}/settlement + POST /settle; aplicar a capital: GET/POST /loans/{id}/apply-credit) escrito sin probar. Aplicar a capital cierra la cuota en stand by como PAID (vence la fecha de salida), recalcula las restantes con sistema francés y agrega una cuota al final (term + 1); bloqueado si el saldo no cubre interés+mora pendientes. Uso del saldo = pago R con credit_amount negativo. Notificaciones LOAN_SETTLED y LOAN_CREDIT_APPLIED al admin. Paso 3 probado por el usuario. Paso 4 (renovar: GET /loans/{id}/renewal?amount + POST /renew; préstamo anterior → RENEWED, nuevo con renewed_from_loan_id y cash_disbursed; V040; sin tabla loan_renewals por decisión del usuario; Balance suma cash_disbursed como vales) probado por el usuario. Paso 5 (reportes: medio de pago en operaciones, cartera con estado/saldo a favor/mora, GET /reports/customer-debt, GET /reports/expected-interest, enlace a Kardex con ?customerId) escrito sin probar. Después: pase de feature/standby a dev, V038-V040 en prod (PASE_PRODUCCION.md) y nota de crédito Nubefact (contador).
 
-**Why:** el usuario lo trata como urgente y va a seguir con el diseño.
-**How to apply:** al retomar este tema, leer urgentev2.txt y empezar por las preguntas abiertas antes de diseñar tablas o endpoints. Ver [[creditos_horizonte_caja_balance_general]].
+## Estado al 2026-12-09
+- feature/standby se pasó a dev el 2026-12-01 (merge fast-forward, push hecho). Todo lo siguiente está commiteado en dev (backend y frontend); no se ha hecho push de los últimos commits: el usuario corre `./sync.sh push`.
+- Bugs corregidos al probar: PaymentCreateUseCase (variable no efectivamente final en lambda) y LoanApplyCreditUseCase (cuota nueva con discount null, NOT NULL en BD).
+- Reportes (operaciones del periodo), cambios del 2026-12-09:
+  - Préstamos desembolsados: filtra por start_date, excluye REVERSED, columnas "Efectivo entregado" (cash_disbursed) y "Cuotas pagadas" (pagadas/total).
+  - Pagos recibidos: excluye registros con amount 0 (aplicar a capital, renovación sin pago del cliente).
+  - Extornos: V041 agrega loans.reversed_at/reversed_by (LoanReverseUseCase los llena); el reporte filtra por reversed_at en hora de Lima.
+  - Resumen financiero: corte = fin del rango (u hoy); sin mora. Por cobrar = capital pendiente + interés de cuotas vencidas impago − saldo a favor al corte (todos los préstamos no extornados). Cobrado = capital + interés aplicados en el rango + saldo a favor generado. A recuperar = por cobrar + cobrado = saldo anterior + desembolsado + intereses del periodo.
+  - Nueva sección/tarjeta "Préstamos cancelados": PAID o RENEWED cuyo último pago cae en el rango; Pagado o Renovado → préstamo nuevo; ganancia = interés + mora cobrados en toda la vida del préstamo (DTO PaidLoanItem).
+  - Detalle y checklist en docs/PASE_PRODUCCION.md sección 12.
+- Datos de prueba en metro (2026-12-09): se limpiaron préstamos/pagos/devoluciones/caja/agentes/balances/notificaciones y se cargaron por API (1 nov – 9 dic, todo INTERNO) préstamos A–K y L1–L8 con todos los flujos (pago a tiempo, mora, stand by, renovación con entrega y con pago del cliente, liquidación, aplicar a capital, excedente devuelto y pendiente, extorno, descuento, vencido) y cierres diarios lun–sáb (agente, balance, caja cuadrada, balance general). Agente = usuario con rol Agent; balance general solo lo crea ADMIN. Clientes existentes (27) reutilizados.
+- Tokens de prueba en claudehome/.creho-token y .creho-token-admin (ignorados por git): el usuario debe borrarlos.
+
+**Pendiente:** pase a producción (V038–V041 en trolley según PASE_PRODUCCION.md, luego merge dev → main solo a pedido), nota de crédito Nubefact por interés no cobrado (contador), rotar credenciales, borrar rama feature/standby si ya no se usa. Opcional ofrecido: mostrar "Renovado" en vez de n/n en Cuotas pagadas; mover el reversed_at del préstamo de prueba I al 12/11.
+
+**Why:** el usuario lo trató como urgente; el flujo ya está implementado y probado en metro.
+**How to apply:** al retomar, partir de "Pendiente". Ver [[creditos_horizonte_bd_migraciones_metro]] y [[creditos_horizonte_caja_balance_general]].
