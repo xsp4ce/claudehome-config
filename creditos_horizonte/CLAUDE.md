@@ -54,7 +54,7 @@ Módulos (`features/`): `agent`, `balance`, `cash-box`, `customer`, `dashboard`,
 - Producción en Railway (backend, frontend y PostgreSQL) detrás de Cloudflare, dominio `https://www.creditoshorizonte.com`. Cada push a `main` despliega.
 - Backend: `nixpacks.toml` fija JDK 21; Maven compila también los tests. Variables con los nombres de `application.yml` (`DB_URL` con prefijo `r2dbc:`, `CRYPTO_*`, `NUBEFACT_*`, `R2_*`, `OKTA_ISSUER_URI`, `CORS_ALLOWED_ORIGINS`, `SPRING_PROFILES_ACTIVE=prod`).
 - Frontend: el navegador no llama al backend directo; todo pasa por el proxy de Next `app/api/backend/[...path]/route.ts`, que agrega el token de la sesión de Auth0 en el servidor (no existe cookie `access_token` legible por JS). Variable de servidor `BACKEND_URL` = URL del backend (puede ser `*.railway.internal`); si falta, usa `NEXT_PUBLIC_BACKEND_URL` y en desarrollo `http://localhost:8080`. `next build` falla con cualquier error de `tsc`.
-- Detalle completo en `PROJECT.md` (sección DESPLIEGUE). Credenciales pendientes de rotar: ver memoria.
+- Detalle completo en `PROJECT.md` (sección DESPLIEGUE).
 - Herramientas instaladas en este PC: `postgresql-client` 16 (`psql`), sirve contra el PostgreSQL 17 de Railway; `pg_dump` 16 no.
 
 ## Documentación y migraciones

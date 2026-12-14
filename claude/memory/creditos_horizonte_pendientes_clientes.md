@@ -20,7 +20,7 @@ Estado al cierre del 2026-10-26:
 - Nada de lo del 26/10 se compiló ni probó localmente; se validó con los builds de Railway.
 
 Pendiente:
-- Rotar credenciales: ver [[creditos_horizonte_rotar_credenciales]] (el usuario dijo que todavía no).
+- Rotar credenciales: descartado por el usuario el 2026-12-13 (no las rotará).
 - Etapa 3 (tarjetas/cuenta/titular) y etapa 5 (comentarios) del alta de clientes.
 - Cliente debe elegir cómo emitir comprobantes (recomendada: en cada pago por interés cobrado) + preguntas al contador.
 - Nombre de la tarjeta "Saldo pendiente" del Kardex (muestra lo pagado).

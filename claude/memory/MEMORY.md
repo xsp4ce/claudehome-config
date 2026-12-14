@@ -1,7 +1,6 @@
 - [Estilo Java del usuario](feedback_java_estilo.md) — records para DTOs, Lombok (versión de Java: ver CLAUDE.md general)
 - [Español neutro](feedback_espanol_neutro.md) — usar tú/tienes/aquí, no voseo argentino, en toda claudehome
 - [Estado creditos_horizonte](creditos_horizonte_pendientes_clientes.md) — al 2026-10-26: producción en Railway, BD prod nueva, simulador PDF/ticket, desglose escalado; pendientes
-- [Rotar credenciales creditos_horizonte](creditos_horizonte_rotar_credenciales.md) — BD (trolley y metro), Nubefact, R2 expuestas en chat; rotar al terminar la config; CRYPTO_* solo con BD vacía
 - [Migraciones BD metro creditos_horizonte](creditos_horizonte_bd_migraciones_metro.md) — V011-V016, V033-V041 aplicadas en metro (última V041 el 2026-12-09); prod (trolley) pendiente
 - [Agentes/caja creditos_horizonte 2026-11-13](creditos_horizonte_agentes_caja_20261113.md) — cargo neto, ITF manual + saldo bancario obligatorio, balance DTOs, saldo esperado de caja; preguntas pendientes
 - [Estado actual creditos_horizonte](creditos_horizonte_caja_balance_general.md) — estado al 2026-11-17 (ver también saldo a favor, más reciente): proxy sin commit, fix caja (redondeo 0.10, version opcional) sin commit/probar, pendientes de negocio

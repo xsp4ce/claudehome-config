@@ -1,6 +1,6 @@
 ---
 name: creditos_horizonte_saldo_a_favor
-description: "Saldo a favor, STAND BY, renovación y reportes en creditos_horizonte: implementado, en dev (2026-12-09); falta pase a prod con V038-V041; diseño en ~/Documents/notes/urgentev2.txt (solo Mac)"
+description: "(actualizado 2026-12-13) Saldo a favor, STAND BY, renovación y reportes en creditos_horizonte: implementado, en dev (2026-12-09); falta pase a prod con V038-V041; diseño en ~/Documents/notes/urgentev2.txt (solo Mac)"
 metadata:
   type: project
 ---
@@ -34,7 +34,14 @@ Decisiones:
 - Datos de prueba en metro (2026-12-09): se limpiaron préstamos/pagos/devoluciones/caja/agentes/balances/notificaciones y se cargaron por API (1 nov – 9 dic, todo INTERNO) préstamos A–K y L1–L8 con todos los flujos (pago a tiempo, mora, stand by, renovación con entrega y con pago del cliente, liquidación, aplicar a capital, excedente devuelto y pendiente, extorno, descuento, vencido) y cierres diarios lun–sáb (agente, balance, caja cuadrada, balance general). Agente = usuario con rol Agent; balance general solo lo crea ADMIN. Clientes existentes (27) reutilizados.
 - Tokens de prueba en claudehome/.creho-token y .creho-token-admin (ignorados por git): el usuario debe borrarlos.
 
-**Pendiente:** pase a producción (V038–V041 en trolley según PASE_PRODUCCION.md, luego merge dev → main solo a pedido), nota de crédito Nubefact por interés no cobrado (contador), rotar credenciales, borrar rama feature/standby si ya no se usa. Opcional ofrecido: mostrar "Renovado" en vez de n/n en Cuotas pagadas; mover el reversed_at del préstamo de prueba I al 12/11.
+**Pendiente:** pase a producción (V038–V041 en trolley según PASE_PRODUCCION.md, luego merge dev → main solo a pedido), nota de crédito Nubefact por interés no cobrado (contador). Rotar credenciales: descartado por el usuario (2026-12-13).
+
+## 2026-12-13
+- DDL.txt y DATABASE.md actualizados con V011-V016 y V033 (commit 0908a7a en docs).
+- Reporte "Préstamos desembolsados": LoanReportItem trae `status`; si es RENEWED, "Cuotas pagadas" muestra "Renovado" (pantalla e impresión). Commits a39367d (backend) y d19e169 (frontend) en dev, sin probar.
+- Rama feature/standby: ya estaba integrada en dev (sin commits pendientes); borrada en local en backend y frontend el 2026-12-13 (no existía en remoto).
+- reversed_at del préstamo de prueba I (P0044) movido al 2026-11-12 (misma hora Lima) en metro.
+- Las variables del backend local (BD metro) están en ~/Documents/notes/envs.txt línea 14 (separadas por ';'); credentials.txt solo tiene CORS. Usarlas sin imprimir valores.
 
 **Why:** el usuario lo trató como urgente; el flujo ya está implementado y probado en metro.
 **How to apply:** al retomar, partir de "Pendiente". Ver [[creditos_horizonte_bd_migraciones_metro]] y [[creditos_horizonte_caja_balance_general]].

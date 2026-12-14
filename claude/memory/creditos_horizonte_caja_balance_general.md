@@ -31,7 +31,7 @@ Docs actualizadas: `creditos_horizonte/CLAUDE.md` (despliegue frontend con `BACK
   - `CashBoxReconciliationSupport`: saldo esperado = balance de Agentes redondeado a 0.10 con HALF_UP (≤0.04 baja, ≥0.05 sube; regla del usuario). Caja no tiene denominación 0.01.
   - `SaveCashBoxRequest.version` sin `@NotNull` (el frontend nunca la envía → "Validation failed" al crear caja, bug desde junio). `CashBoxUpdateUseCase` solo setea version si llega (sin bloqueo optimista en caja). Opcional a futuro: devolver `version` en CashBoxResponse y enviarla desde el frontend.
 - Metro 2026-11-17: Agentes de Javier (auth0|680643e1...) balance 17196.53 → caja esperada 17196.50; `created_by_name` vacío en ese registro. Tabla de caja no se llama `cash_boxes`.
-- Al leer credentials.txt se expusieron CRYPTO_AES_KEY/HMAC en salida de tool: sumar a [[creditos_horizonte_rotar_credenciales]]. Leer credenciales solo extrayendo variables, nunca con sed/grep que imprima la línea.
+- Al leer credentials.txt se expusieron CRYPTO_AES_KEY/HMAC en salida de tool. Leer credenciales solo extrayendo variables, nunca con sed/grep que imprima la línea.
 - Siguiente: reiniciar backend, cuadrar caja de Javier, luego "resolver todo" (pendientes de abajo).
 
 ### Qué probar
