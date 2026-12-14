@@ -48,3 +48,8 @@ Decisiones:
 
 ## Reporte de estado (2026-12-13)
 Módulo nuevo solo ADMIN (backend `statusreport`, GET /api/v1/status-reports?year=&month=; frontend `features/status-report`, página /dashboard/status-report con redirect si no es admin, sidebar `adminOnly`). Reglas decididas por el usuario en docs/PROJECT.md (MODULO: STATUS REPORTS): activos en el mes, estado por la cuota del mes, importe = último pago hasta fin de mes (renovado = deuda cerrada), total clientes = filas. Probado por el usuario y commiteado en dev el 2026-12-13.
+
+## Pase a producción (2026-12-13)
+- Migraciones aplicadas en trolley. Pendiente: variables Railway (APP_RATE_LIMIT_REQUESTS_PER_MINUTE=300 backend, BACKEND_URL frontend), Action de Auth0, merge dev → main y push (solo con confirmación), verificación del paso 5 de PASE_PRODUCCION.md.
+- Incidente: al inspeccionar trolley.txt (JSON) se imprimieron en la salida CRYPTO_* de prod, token Nubefact y claves R2. Se recomendó rotarlas; prod está vacía, así que CRYPTO_* aún se pueden cambiar sin migrar datos. Decisión del usuario pendiente.
+- 2026-12-14: APP_RATE_LIMIT_REQUESTS_PER_MINUTE=300 agregada en Railway; NEXT_PUBLIC_BACKEND_URL ya existía y basta (no se agregó BACKEND_URL). Merge dev → main (fast-forward) y push en backend (ba9d6c3) y frontend (b31617a): deploy en Railway. Falta verificación del paso 5 y cerrar sesión de todos los usuarios.

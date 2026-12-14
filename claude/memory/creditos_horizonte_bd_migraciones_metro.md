@@ -25,3 +25,5 @@ Preguntar al usuario más adelante (lo pidió explícitamente):
 - V039 (loans.credit_balance, loans.on_hold_since, loan_payments.credit_amount; stand by, rama feature/standby) aplicada en metro el 2026-11-29. Prod pendiente.
 - V040 (loans.renewed_from_loan_id, loans.cash_disbursed; renovación, rama feature/standby) aplicada en metro el 2026-11-29. Prod pendiente.
 - V041 (loans.reversed_at, loans.reversed_by; reporte de extornos) aplicada en metro el 2026-12-09. Prod pendiente.
+
+- 2026-12-13: en producción (trolley, BD vacía) se aplicaron V011-V016 (sin ADD COLUMN *_by_name) y V033-V041 en una transacción; quedó igual que metro. Credenciales de trolley: ~/Documents/notes/trolley.txt, línea DATABASE_PUBLIC_URL= (el resto del archivo es JSON de variables de Railway con secretos: nunca imprimir el archivo).
