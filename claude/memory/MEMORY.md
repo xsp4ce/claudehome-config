@@ -8,4 +8,4 @@
 - [Sincronización PC ↔ MacBook](sincronizacion_pc_laptop.md) — repos privados + ~/claudehome/sync.sh; trabajar en dev, main = producción
 - [Finanzas (Mac)](finanzas-project.md) — FinanzasApp en ~/Documents/FinanzasApp (fuera de claudehome, solo Mac): Spring + React PWA
 - [Saldo a favor / stand by / reportes creditos_horizonte](creditos_horizonte_saldo_a_favor.md) — LEER PRIMERO: en producción desde 2026-12-14 (incl. reporte de estado solo ADMIN); sin pendientes abiertos
-- [Manual Docusaurus creditos_horizonte](creditos_horizonte_manual_docusaurus.md) — manual de usuario en frontend/manual servido en /doc (Auth0); esqueleto 2026-12-14, contenido pendiente
+- [Manual Docusaurus creditos_horizonte](creditos_horizonte_manual_docusaurus.md) — /doc con Clientes y Préstamos listos; en pausa hasta que el sistema esté estable (decisión 2026-12-14)
