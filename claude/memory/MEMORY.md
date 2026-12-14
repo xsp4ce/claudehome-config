@@ -1,10 +1,11 @@
 - [Estilo Java del usuario](feedback_java_estilo.md) — records para DTOs, Lombok (versión de Java: ver CLAUDE.md general)
 - [Español neutro](feedback_espanol_neutro.md) — usar tú/tienes/aquí, no voseo argentino, en toda claudehome
 - [Estado creditos_horizonte](creditos_horizonte_pendientes_clientes.md) — al 2026-10-26: producción en Railway, BD prod nueva, simulador PDF/ticket, desglose escalado; pendientes
-- [Migraciones BD metro creditos_horizonte](creditos_horizonte_bd_migraciones_metro.md) — V011-V016, V033-V041 aplicadas en metro (última V041 el 2026-12-09); prod (trolley) pendiente
+- [Migraciones BD metro creditos_horizonte](creditos_horizonte_bd_migraciones_metro.md) — V011-V016, V033-V041 aplicadas en metro y en prod trolley (2026-12-13)
 - [Agentes/caja creditos_horizonte 2026-11-13](creditos_horizonte_agentes_caja_20261113.md) — cargo neto, ITF manual + saldo bancario obligatorio, balance DTOs, saldo esperado de caja; preguntas pendientes
 - [Estado actual creditos_horizonte](creditos_horizonte_caja_balance_general.md) — estado al 2026-11-17 (ver también saldo a favor, más reciente): proxy sin commit, fix caja (redondeo 0.10, version opcional) sin commit/probar, pendientes de negocio
 - [Proyecto Quipu](quipu_proyecto.md) — app finanzas PWA; al retomar leer "Retomar aquí" en quipu/PROYECTO.md (fase 2 lista, falta push)
 - [Sincronización PC ↔ MacBook](sincronizacion_pc_laptop.md) — repos privados + ~/claudehome/sync.sh; trabajar en dev, main = producción
 - [Finanzas (Mac)](finanzas-project.md) — FinanzasApp en ~/Documents/FinanzasApp (fuera de claudehome, solo Mac): Spring + React PWA
-- [Saldo a favor / stand by / reportes creditos_horizonte](creditos_horizonte_saldo_a_favor.md) — LEER PRIMERO: implementado en dev al 2026-12-09, datos de prueba en metro; pendiente pase a prod V038-V041
+- [Saldo a favor / stand by / reportes creditos_horizonte](creditos_horizonte_saldo_a_favor.md) — LEER PRIMERO: en producción desde 2026-12-14 (incl. reporte de estado solo ADMIN); sin pendientes abiertos
+- [Manual Docusaurus creditos_horizonte](creditos_horizonte_manual_docusaurus.md) — manual de usuario en frontend/manual servido en /doc (Auth0); esqueleto 2026-12-14, contenido pendiente

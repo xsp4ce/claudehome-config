@@ -1,6 +1,6 @@
 ---
 name: creditos_horizonte_bd_migraciones_metro
-description: 2026-11-13 se aplicaron V011-V016 adaptadas y V033 (bank_balance) en la BD metro; pendiente preguntar al usuario por producción (trolley) y por actualizar DDL.txt/DATABASE.md
+description: Migraciones V011-V016 y V033-V041 aplicadas en metro y en producción trolley (2026-12-13); DDL.txt/DATABASE.md al día
 metadata:
   type: project
 ---
@@ -20,10 +20,10 @@ Preguntar al usuario más adelante (lo pidió explícitamente):
 
 **Why:** el usuario pidió explícitamente que se lo recordara para decidir después.
 **How to apply:** al retomar creditos_horizonte, o antes de un push/deploy de backend, preguntar por estos dos puntos. Ver [[creditos_horizonte_pendientes_clientes]]. El punto 2 (DDL.txt/DATABASE.md con V011-V016 y V033) quedó hecho el 2026-12-13.
-- V034, V035, V036 (loan_refunds.refunded_by) y V037 (notifications) aplicadas en metro (V036 y V037 el 2026-11-16). Prod (trolley) pendiente, ver docs/PASE_PRODUCCION.md.
-- V038 (loan_payments.payment_method CASH/BANK, rama feature/standby) aplicada en metro el 2026-11-29. Prod (trolley) pendiente; agregarla a docs/PASE_PRODUCCION.md cuando la rama pase a dev.
-- V039 (loans.credit_balance, loans.on_hold_since, loan_payments.credit_amount; stand by, rama feature/standby) aplicada en metro el 2026-11-29. Prod pendiente.
-- V040 (loans.renewed_from_loan_id, loans.cash_disbursed; renovación, rama feature/standby) aplicada en metro el 2026-11-29. Prod pendiente.
-- V041 (loans.reversed_at, loans.reversed_by; reporte de extornos) aplicada en metro el 2026-12-09. Prod pendiente.
+- V034, V035, V036 (loan_refunds.refunded_by) y V037 (notifications) aplicadas en metro (V036 y V037 el 2026-11-16). En prod desde 2026-12-13.
+- V038 (loan_payments.payment_method CASH/BANK, rama feature/standby) aplicada en metro el 2026-11-29. En prod desde 2026-12-13.
+- V039 (loans.credit_balance, loans.on_hold_since, loan_payments.credit_amount; stand by, rama feature/standby) aplicada en metro el 2026-11-29. En prod desde 2026-12-13.
+- V040 (loans.renewed_from_loan_id, loans.cash_disbursed; renovación, rama feature/standby) aplicada en metro el 2026-11-29. En prod desde 2026-12-13.
+- V041 (loans.reversed_at, loans.reversed_by; reporte de extornos) aplicada en metro el 2026-12-09. En prod desde 2026-12-13.
 
-- 2026-12-13: en producción (trolley, BD vacía) se aplicaron V011-V016 (sin ADD COLUMN *_by_name) y V033-V041 en una transacción; quedó igual que metro. Credenciales de trolley: ~/Documents/notes/trolley.txt, línea DATABASE_PUBLIC_URL= (el resto del archivo es JSON de variables de Railway con secretos: nunca imprimir el archivo).
+- 2026-12-13: en producción (trolley, BD vacía) se aplicaron V011-V016 (sin ADD COLUMN *_by_name) y V033-V041 en una transacción; quedó igual que metro. Credenciales de trolley: ~/Documents/notes/trolley.txt (el usuario lo limpió el 2026-12-14; contenido no verificado). Verificar solo con grep -q, nunca imprimir.

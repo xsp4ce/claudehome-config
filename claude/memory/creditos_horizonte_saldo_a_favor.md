@@ -1,6 +1,6 @@
 ---
 name: creditos_horizonte_saldo_a_favor
-description: "(actualizado 2026-12-13) Saldo a favor, STAND BY, renovación y reportes en creditos_horizonte: implementado, en dev (2026-12-09); falta pase a prod con V038-V041; diseño en ~/Documents/notes/urgentev2.txt (solo Mac)"
+description: "(actualizado 2026-12-14, pase a prod hecho) Saldo a favor, STAND BY, renovación y reportes en creditos_horizonte: implementado, en dev (2026-12-09); falta pase a prod con V038-V041; diseño en ~/Documents/notes/urgentev2.txt (solo Mac)"
 metadata:
   type: project
 ---
@@ -34,7 +34,7 @@ Decisiones:
 - Datos de prueba en metro (2026-12-09): se limpiaron préstamos/pagos/devoluciones/caja/agentes/balances/notificaciones y se cargaron por API (1 nov – 9 dic, todo INTERNO) préstamos A–K y L1–L8 con todos los flujos (pago a tiempo, mora, stand by, renovación con entrega y con pago del cliente, liquidación, aplicar a capital, excedente devuelto y pendiente, extorno, descuento, vencido) y cierres diarios lun–sáb (agente, balance, caja cuadrada, balance general). Agente = usuario con rol Agent; balance general solo lo crea ADMIN. Clientes existentes (27) reutilizados.
 - Tokens de prueba en claudehome/.creho-token y .creho-token-admin (ignorados por git): el usuario debe borrarlos.
 
-**Pendiente:** pase a producción (V038–V041 en trolley según PASE_PRODUCCION.md, luego merge dev → main solo a pedido), nota de crédito Nubefact por interés no cobrado (contador). Rotar credenciales: descartado por el usuario (2026-12-13).
+**Pendiente:** nada abierto al 2026-12-14 (pase a producción hecho y verificado; nota de crédito Nubefact descartada como pendiente por el usuario).
 
 ## 2026-12-13
 - DDL.txt y DATABASE.md actualizados con V011-V016 y V033 (commit 0908a7a en docs).
@@ -50,6 +50,7 @@ Decisiones:
 Módulo nuevo solo ADMIN (backend `statusreport`, GET /api/v1/status-reports?year=&month=; frontend `features/status-report`, página /dashboard/status-report con redirect si no es admin, sidebar `adminOnly`). Reglas decididas por el usuario en docs/PROJECT.md (MODULO: STATUS REPORTS): activos en el mes, estado por la cuota del mes, importe = último pago hasta fin de mes (renovado = deuda cerrada), total clientes = filas. Probado por el usuario y commiteado en dev el 2026-12-13.
 
 ## Pase a producción (2026-12-13)
-- Migraciones aplicadas en trolley. Pendiente: variables Railway (APP_RATE_LIMIT_REQUESTS_PER_MINUTE=300 backend, BACKEND_URL frontend), Action de Auth0, merge dev → main y push (solo con confirmación), verificación del paso 5 de PASE_PRODUCCION.md.
-- Incidente: al inspeccionar trolley.txt (JSON) se imprimieron en la salida CRYPTO_* de prod, token Nubefact y claves R2. Se recomendó rotarlas; prod está vacía, así que CRYPTO_* aún se pueden cambiar sin migrar datos. Decisión del usuario pendiente.
+- Migraciones aplicadas en trolley (2026-12-13).
+- Incidente: al inspeccionar trolley.txt (JSON) se imprimieron CRYPTO_* de prod, token Nubefact y claves R2. El usuario las rotó el 2026-12-14 y limpió trolley.txt. Lección: nunca inspeccionar un archivo de secretos con awk/print de líneas; solo grep -q / conteos.
 - 2026-12-14: APP_RATE_LIMIT_REQUESTS_PER_MINUTE=300 agregada en Railway; NEXT_PUBLIC_BACKEND_URL ya existía y basta (no se agregó BACKEND_URL). Merge dev → main (fast-forward) y push en backend (ba9d6c3) y frontend (b31617a): deploy en Railway. Falta verificación del paso 5 y cerrar sesión de todos los usuarios.
+- 2026-12-14: el usuario verificó producción (paso 5 de PASE_PRODUCCION.md): pase completo.

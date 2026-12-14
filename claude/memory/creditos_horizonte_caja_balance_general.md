@@ -42,7 +42,7 @@ Docs actualizadas: `creditos_horizonte/CLAUDE.md` (despliegue frontend con `BACK
 ### Pendientes (decisiones de negocio, preguntar)
 1. Permisos: agente puede cambiar tasas/cargos/catálogos, anular préstamos y aplicar descuentos (todo `HAS_ADMIN_OR_AGENT` salvo Balance General). ¿Qué es solo admin?
 2. Fecha de pago libre (futura/antigua) cambia interés y mora. ¿Limitar?
-3. Anular préstamo no anula la factura en Nubefact (falta nota de crédito).
+3. Anular préstamo no anula la factura en Nubefact (falta nota de crédito): el usuario lo quitó de pendientes el 2026-12-14.
 4. No existe anulación de pagos.
 5. Saldo pendiente (= capital) vs Total a pagar: el usuario dijo dejarlo como está "por ahora"; opción recomendada: columnas "Capital pendiente" + "Total a cancelar hoy".
 6. Recibo impreso desde el navegador tras pagar no incluye "Registrado por".

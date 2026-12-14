@@ -40,6 +40,7 @@ Config local vía variables de entorno (ver `application.yml`): `DB_URL`, `DB_US
 - Data fetching: TanStack Query + axios
 - Forms: react-hook-form + zod
 - Node 22.x requerido (gestionado con nvm, ya instalado y seteado como default)
+- Manual de usuario: Docusaurus en `frontend/manual/` (docs en `manual/docs/*.md`), servido en `/doc` desde `public/doc/` (generado, no va a git). `npm run build` genera primero el manual y luego Next; `npm run doc:dev` lo levanta en `localhost:3001/doc/`. Protegido por el middleware de Auth0 (cualquier usuario logueado); sin enlace en la app, solo por URL. `next.config.ts` reescribe `/doc/...` a su `index.html`.
 - Package manager: npm en local (`npm run dev` levanta con turbopack), pero Railway construye con **pnpm** porque existe `pnpm-lock.yaml`: al cambiar dependencias actualizar `package-lock.json` y `pnpm-lock.yaml` (`corepack pnpm@9 install --lockfile-only`)
 
 Módulos (`features/`): `agent`, `balance`, `cash-box`, `customer`, `dashboard`, `kardex`, `loan`, `payment`, `refund`, `report`, `status-report`, `simulator`, `system`, `taxes`. Coinciden 1:1 con los módulos del backend.
