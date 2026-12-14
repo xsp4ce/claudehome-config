@@ -27,7 +27,7 @@ creditos_horizonte/
 - Integración externa: Nubefact (facturación electrónica Perú)
 - Build: Maven (`mvnw`)
 
-Módulos (`src/main/java/com/creditoshorizonte/backend/`): `agent`, `balance`, `generalbalance`, `cashbox`, `catalog`, `customer`, `kardex`, `loan`, `notification`, `payment`, `realtime`, `refund`, `report`, `simulator`, `system`, `shared`, `config`.
+Módulos (`src/main/java/com/creditoshorizonte/backend/`): `agent`, `balance`, `generalbalance`, `cashbox`, `catalog`, `customer`, `kardex`, `loan`, `notification`, `payment`, `realtime`, `refund`, `report`, `statusreport`, `simulator`, `system`, `shared`, `config`.
 
 Tiempo real: `GET /api/v1/events` (SSE, `realtime`) emite solo el tópico (`loans`, `payments`, `refunds`, `agent-records`, `cash-box`, `balances`, `general-balances`, `notifications`) desde los services al terminar cada cambio; el frontend (`lib/realtime.ts`) invalida las queries de ese tópico. Funciona con una sola instancia del backend.
 
@@ -42,7 +42,7 @@ Config local vía variables de entorno (ver `application.yml`): `DB_URL`, `DB_US
 - Node 22.x requerido (gestionado con nvm, ya instalado y seteado como default)
 - Package manager: npm en local (`npm run dev` levanta con turbopack), pero Railway construye con **pnpm** porque existe `pnpm-lock.yaml`: al cambiar dependencias actualizar `package-lock.json` y `pnpm-lock.yaml` (`corepack pnpm@9 install --lockfile-only`)
 
-Módulos (`features/`): `agent`, `balance`, `cash-box`, `customer`, `dashboard`, `kardex`, `loan`, `payment`, `refund`, `report`, `simulator`, `system`, `taxes`. Coinciden 1:1 con los módulos del backend.
+Módulos (`features/`): `agent`, `balance`, `cash-box`, `customer`, `dashboard`, `kardex`, `loan`, `payment`, `refund`, `report`, `status-report`, `simulator`, `system`, `taxes`. Coinciden 1:1 con los módulos del backend.
 
 ## Entorno ya configurado
 - SSH con GitHub: OK (usuario `xsp4ce`, key ed25519 en `~/.ssh/id_ed25519`)

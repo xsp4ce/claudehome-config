@@ -45,3 +45,6 @@ Decisiones:
 
 **Why:** el usuario lo trató como urgente; el flujo ya está implementado y probado en metro.
 **How to apply:** al retomar, partir de "Pendiente". Ver [[creditos_horizonte_bd_migraciones_metro]] y [[creditos_horizonte_caja_balance_general]].
+
+## Reporte de estado (2026-12-13)
+Módulo nuevo solo ADMIN (backend `statusreport`, GET /api/v1/status-reports?year=&month=; frontend `features/status-report`, página /dashboard/status-report con redirect si no es admin, sidebar `adminOnly`). Reglas decididas por el usuario en docs/PROJECT.md (MODULO: STATUS REPORTS): activos en el mes, estado por la cuota del mes, importe = último pago hasta fin de mes (renovado = deuda cerrada), total clientes = filas. Probado por el usuario y commiteado en dev el 2026-12-13.
