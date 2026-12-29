@@ -61,3 +61,4 @@ Módulo nuevo solo ADMIN (backend `statusreport`, GET /api/v1/status-reports?yea
 - Decidido por el usuario: un préstamo aparece desde el mes siguiente a su inicio (no el mes del desembolso); columna x/y (cuota del mes / número de cuotas); importe cancelado = lo pagado de la cuota del mes, mora incluida (0 si no se pagó); importe pendiente = cuota − lo pagado (cuota completa si no se pagó); renovado se mantiene como ahora.
 - Sin decidir: pagos después de fin de mes (se recomendó contar solo hasta fin de mes); stand by (cuota congelada o no listar); cuotas atrasadas de meses anteriores (sumarlas o no).
 - Propuesta: listar por cuota que vence en el mes, en lugar de por start_date.
+- Pizarra de flujo para el cliente (privada, 2026-12-29): https://claude.ai/artifact/7mti86Zg5te1PtRcH8RgN6 — préstamo, pago, stand by, salidas, excedente, extorno y 5 preguntas abiertas con espacio para respuesta.

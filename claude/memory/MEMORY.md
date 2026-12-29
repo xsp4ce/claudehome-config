@@ -9,3 +9,4 @@
 - [Finanzas (Mac)](finanzas-project.md) — FinanzasApp en ~/Documents/FinanzasApp (fuera de claudehome, solo Mac): Spring + React PWA
 - [Saldo a favor / stand by / reportes creditos_horizonte](creditos_horizonte_saldo_a_favor.md) — LEER PRIMERO: en producción desde 2026-12-14; pendiente: rediseño del reporte de estado (2026-12-26)
 - [Manual Docusaurus creditos_horizonte](creditos_horizonte_manual_docusaurus.md) — /doc con Clientes y Préstamos listos; en pausa hasta que el sistema esté estable (decisión 2026-12-14)
+- [Proyecto Son Pololos](sonpololos_proyecto.md) — web de pareja, solo en la Mac; al retomar leer "Retomar aquí" en sonpololos/PROYECTO.md
