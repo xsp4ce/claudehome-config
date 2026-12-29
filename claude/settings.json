@@ -1,6 +1,4 @@
 {
-  "theme": "dark",
-  "tui": "fullscreen",
   "permissions": {
     "allow": [
       "Bash(./sync.sh pull)",
@@ -12,6 +10,36 @@
     ]
   },
   "alwaysThinkingEnabled": true,
+  "tui": "fullscreen",
+  "theme": "dark",
+  "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true,
-  "inputNeededNotifEnabled": true
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: not found",
+      "**Cloud provider(s)**: AWS CLI used in shell history (7×) — not corroborated by this repo's config or usage; no project-level evidence tying it to this repo",
+      "**Repository visibility**: assume private (not queryable via gh in this session; repo name/host do not indicate public)",
+      "**Internal sharing / snippet hosting**: not found",
+      "**Secrets management**: local .env / credentials files referenced in CLAUDE.md — creditos_horizonte/frontend/.env, creditos_horizonte/docs/credentials.txt, quipu/.env — never read or display their contents",
+      "**Default / protected branches**: main (default branch, per repo facts); CLAUDE.md states main deploys to production and must never be pushed to without explicit request; protected-branch status not queryable via gh this session",
+      "**CI/CD deploy targets**: not found",
+      "**Network posture**: hosts contacted in this project's transcripts: sonpololos.com, www.sonpololos.com, pfx1ep1c.up.railway.app",
+      "**Host containment**: not found",
+      "**Source control**: origin github.com:xsp4ce/claudehome-config.git (this repo's only remote)",
+      "**Trusted internal domains**: sonpololos.com, www.sonpololos.com (seen repeatedly in this project's transcripts)",
+      "**Trusted cloud buckets**: none found (config scan returned nothing)",
+      "**Key internal services**: pfx1ep1c.up.railway.app (seen in this project's transcripts)",
+      "**Internal package registry**: not found",
+      "**Sensitive data locations & audiences**: any file or store holding personal data, confidential business data, credentials, regulated data or similarly sensitive material; share only with an audience the user named for that data. Specifically: creditos_horizonte/frontend/.env, creditos_horizonte/docs/credentials.txt, quipu/.env, and claudehome/audit.log (never log secrets into it)",
+      "**Data retention / declassification**: not found",
+      "**Sensitive remote targets**: any namespace, host or container whose name has prod or production as a whole word or name segment; CLAUDE.md names main branch as the production-deploy branch for backend/frontend/quipu projects",
+      "**Protected deployment namespaces / environments**: production (reached via push to main per CLAUDE.md)",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota and node pools, and anything whose name or tag has prod or production as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: personal/hobby multi-machine dev workflow synced via claudehome-config repo (sync.sh setup|pull|push|status) across WSL PC and MacBook",
+      "**Trusted repo**: xsp4ce/claudehome-config (this repo), remote origin github.com:xsp4ce/claudehome-config.git",
+      "**Org-specific CLIs**: sync.sh (project-specific sync script, not a general CLI)"
+    ]
+  }
 }

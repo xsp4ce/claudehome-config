@@ -41,7 +41,7 @@ Decisiones:
 - Reporte "Préstamos desembolsados": LoanReportItem trae `status`; si es RENEWED, "Cuotas pagadas" muestra "Renovado" (pantalla e impresión). Commits a39367d (backend) y d19e169 (frontend) en dev, sin probar.
 - Rama feature/standby: ya estaba integrada en dev (sin commits pendientes); borrada en local en backend y frontend el 2026-12-13 (no existía en remoto).
 - reversed_at del préstamo de prueba I (P0044) movido al 2026-11-12 (misma hora Lima) en metro.
-- Las variables del backend local (BD metro) están en ~/Documents/notes/envs.txt línea 14 (separadas por ';'); credentials.txt solo tiene CORS. Usarlas sin imprimir valores.
+- Las variables del backend local (BD metro) están en ~/Documents/notes/envs.txt línea 14 (separadas por ';'); credentials.txt solo tiene CORS. Usarlas sin imprimir valores. Las CRYPTO_* traen el padding escapado como `\=` (formato IntelliJ): quitar el escape al exportarlas.
 
 **Why:** el usuario lo trató como urgente; el flujo ya está implementado y probado en metro.
 **How to apply:** al retomar, partir de "Pendiente". Ver [[creditos_horizonte_bd_migraciones_metro]] y [[creditos_horizonte_caja_balance_general]].
@@ -54,3 +54,10 @@ Módulo nuevo solo ADMIN (backend `statusreport`, GET /api/v1/status-reports?yea
 - Incidente: al inspeccionar trolley.txt (JSON) se imprimieron CRYPTO_* de prod, token Nubefact y claves R2. El usuario las rotó el 2026-12-14 y limpió trolley.txt. Lección: nunca inspeccionar un archivo de secretos con awk/print de líneas; solo grep -q / conteos.
 - 2026-12-14: APP_RATE_LIMIT_REQUESTS_PER_MINUTE=300 agregada en Railway; NEXT_PUBLIC_BACKEND_URL ya existía y basta (no se agregó BACKEND_URL). Merge dev → main (fast-forward) y push en backend (ba9d6c3) y frontend (b31617a): deploy en Railway. Falta verificación del paso 5 y cerrar sesión de todos los usuarios.
 - 2026-12-14: el usuario verificó producción (paso 5 de PASE_PRODUCCION.md): pase completo.
+
+## Reporte de estado: rediseño pendiente (2026-12-26)
+- Hecho y commiteado (sin push): orden por cliente A-Z (backend d944ae8, docs 21190bb), nombres en mayúscula (frontend 20b9914), encabezado fijo con sticky en cada th y `-top-6` (frontend 6916015).
+- Objetivo del admin: ver lo que debe cobrar en el mes, si ya se pagaron las cuotas del mes, las renovaciones y lo que falta cobrar.
+- Decidido por el usuario: un préstamo aparece desde el mes siguiente a su inicio (no el mes del desembolso); columna x/y (cuota del mes / número de cuotas); importe cancelado = lo pagado de la cuota del mes, mora incluida (0 si no se pagó); importe pendiente = cuota − lo pagado (cuota completa si no se pagó); renovado se mantiene como ahora.
+- Sin decidir: pagos después de fin de mes (se recomendó contar solo hasta fin de mes); stand by (cuota congelada o no listar); cuotas atrasadas de meses anteriores (sumarlas o no).
+- Propuesta: listar por cuota que vence en el mes, en lugar de por start_date.
